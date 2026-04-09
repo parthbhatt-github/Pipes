@@ -1,0 +1,51 @@
+<div class="container">
+  <h3>Payment form</h3>
+
+  <div class="row">
+    <!-- Input field -->
+    <div class="col">
+      <div class="form-group">
+        <label>Payee Name</label>
+        <input class="form-control" (input)="onNameChange($event.target.value)" />
+      </div>
+    </div>
+
+    <!-- Display side by side -->
+    <div class="col">
+      <label><b>Name:</b></label>
+      <div>{{ name | titlecase }}</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Input field -->
+    <div class="col">
+      <div class="form-group">
+        <label>Payment Date</label>
+        <input type="date" class="form-control" (input)="onDateChange($event.target.value)" />
+      </div>
+    </div>
+
+    <!-- Display side by side -->
+    <div class="col">
+      <label><b>Payment Date:</b></label>
+      <div>{{dateObj | date : 'MMMM d, y'}}</div>
+    </div>
+  </div>
+
+    <div class="row">
+    <!-- Input field -->
+    <div class="col">
+      <div class="form-group">
+        <label>Amount</label>
+        <input class="form-control" (input)="onAmountChange($event.target.value)" />
+      </div>
+    </div>
+
+    <!-- Display side by side -->
+    <div class="col">
+      <label><b>Amount:</b></label>
+      <div>{{amount | currency : 'INR'}}</div>
+    </div>
+  </div>
+</div>
